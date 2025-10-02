@@ -1,0 +1,42 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Users can only access their own user document
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Messages: users can only access their own messages
+    match /messages/{messageId} {
+      allow read, write: if request.auth != null && 
+        resource.data.userId == request.auth.uid;
+      allow create: if request.auth != null && 
+        request.resource.data.userId == request.auth.uid;
+    }
+    
+    // Conversation threads: users can only access their own threads
+    match /conversationThreads/{threadId} {
+      allow read, write: if request.auth != null && 
+        threadId.matches(request.auth.uid + '_.*');
+    }
+    
+    // User memory: users can only access their own memory
+    match /userMemory/{memoryId} {
+      allow read, write: if request.auth != null && 
+        memoryId.matches(request.auth.uid + '_.*');
+    }
+    
+    // Rate limits: users can only access their own rate limit records
+    match /rateLimits/{rateLimitId} {
+      allow read, write: if request.auth != null && 
+        rateLimitId.matches('rate_limit_' + request.auth.uid);
+    }
+    
+    // Deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

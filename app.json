@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "Ascenda",
+    "slug": "ascenda",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.ascenda.app",
+      "permissions": [
+        "INTERNET",
+        "NOTIFICATIONS",
+        "SCHEDULE_EXACT_ALARM",
+        "USE_EXACT_ALARM",
+        "WAKE_LOCK",
+        "RECEIVE_BOOT_COMPLETED"
+      ],
+      "allowBackup": false,
+      "usesCleartextTraffic": false
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "b6339022-2514-4d30-a332-5e62059bf4f4"
+      }
+    },
+    "owner": "desertkhal"
+  }
+}
